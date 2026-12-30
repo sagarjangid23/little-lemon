@@ -1,0 +1,120 @@
+/* Little Lemon style guide: colours and fonts */
+:root {
+  --green: #495e57;
+  --yellow: #f4ce14;
+  --peach: #fbdabb;
+  --cloud: #edefee;
+  --charcoal: #333333;
+  --white: #ffffff;
+  --price: #a34a1f; /* darker shade of the brand salmon, readable on light grey */
+  --error: #b3261e;
+  --focus: #1a5fb4;
+
+  --font-display: 'Markazi Text', Georgia, serif;
+  --font-body: 'Karla Variable', Arial, sans-serif;
+
+  --nav-height: 76px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height); /* keeps #sections clear of the sticky header */
+}
+
+body {
+  background: var(--white);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 6vw, 4rem);
+}
+
+h2 {
+  color: var(--green);
+  font-size: clamp(2.3rem, 5vw, 3rem);
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+.container {
+  width: min(100% - 2.5rem, 1100px);
+  margin-inline: auto;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: 16px;
+  background: var(--yellow);
+  color: var(--charcoal);
+  font: 800 1.0625rem/1.4 var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #ffdd3d;
+}
+
+.button:disabled {
+  background: var(--cloud);
+  color: #66706c;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* A blue outline is hard to see on the green sections */
+.hero :focus-visible,
+.testimonials :focus-visible {
+  outline-color: var(--white);
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  background: var(--yellow);
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

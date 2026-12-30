@@ -1,0 +1,97 @@
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.booking-form__times,
+.form-field--occasion,
+.booking-form__submit {
+  grid-column: 1 / -1;
+}
+
+.booking-form label,
+.booking-form legend {
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-top: 0.4rem;
+  padding: 0 0.85rem;
+  border: 1px solid #7c8a85;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--charcoal);
+  font: inherit;
+}
+
+.form-field [aria-invalid] {
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error);
+}
+
+.field-error {
+  margin-top: 0.4rem;
+  color: var(--error);
+  font-weight: 500;
+}
+
+.booking-form fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+.booking-form legend {
+  margin-bottom: 0.4rem;
+}
+
+.booking-form__time-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 0.6rem;
+}
+
+.time-option {
+  position: relative;
+}
+
+/* The radio stays in the page for keyboards and screen readers */
+.time-option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.time-option span {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border: 1px solid #7c8a85;
+  border-radius: 8px;
+}
+
+.time-option:hover span {
+  background: var(--cloud);
+}
+
+.time-option input:checked + span {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.time-option input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+}
